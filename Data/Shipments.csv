@@ -1,0 +1,7 @@
+ShipmentID,Client_ID,Origin_City,Origin_Region,Destination_City,Destination_Region,Carrier,Category,Dispatch_DateTime,Expected_Delivery_DateTime,Last_Scan_DateTime,Last_Scan_Location
+SHP-2026-0441,C001,Chennai,South,Delhi,North,Delhivery,Pharma,2026-05-21T06:00:00,2026-05-25T06:00:00,2026-05-21T14:00:00,Hyderabad Hub
+SHP-2026-0442,C002,Mumbai,West,Kolkata,East,Delhivery,Perishable,2026-05-20T14:00:00,2026-05-25T18:00:00,2026-05-23T19:00:00,Nagpur Transit
+SHP-2026-0443,C003,Delhi,North,Bangalore,South,BlueDart,Standard,2026-05-23T08:00:00,2026-05-26T08:00:00,2026-05-24T22:00:00,Pune Hub
+SHP-2026-0444,C004,Kolkata,East,Ahmedabad,West,DTDC,Standard,2026-05-14T10:00:00,2026-05-18T10:00:00,2026-05-15T16:00:00,Raipur Depot
+SHP-2026-0445,C005,Chennai,South,Mumbai,West,Ecom Express,Electronics,2026-05-22T12:00:00,2026-05-26T00:00:00,2026-05-24T08:00:00,Hubli Sorting
+SHP-2026-0446,C006,Delhi,North,Guwahati,East,XpressBees,Pharma,2026-05-21T09:00:00,2026-05-25T21:00:00,2026-05-22T08:00:00,Patna Warehouse

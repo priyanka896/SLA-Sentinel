@@ -1,0 +1,87 @@
+{
+  "description": "Expected JSON output from Gemini 3.5 Flash API per transaction. This schema is enforced via responseMimeType: application/json in the API call.",
+  "schema": {
+    "type": "object",
+    "required": ["shipment_id", "risk_pct", "confidence", "confidence_note", "escalate", "escalate_to", "channel", "urgency", "recommended_action", "reason"],
+    "properties": {
+      "shipment_id": {
+        "type": "string",
+        "description": "The shipment ID being assessed"
+      },
+      "risk_pct": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Estimated probability of SLA breach (0-100)"
+      },
+      "confidence": {
+        "type": "string",
+        "enum": ["normal", "degraded"],
+        "description": "Whether the assessment is based on complete or incomplete data"
+      },
+      "confidence_note": {
+        "type": "string",
+        "description": "Explanation of why confidence is degraded. Empty string if normal."
+      },
+      "escalate": {
+        "type": "boolean",
+        "description": "Whether this shipment requires escalation"
+      },
+      "escalate_to": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": ["ops_coordinator", "account_manager", "carrier_relationship_lead"]
+        },
+        "description": "Roles to escalate to. Empty array if no escalation."
+      },
+      "channel": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": ["email", "teams", "manual_review"]
+        },
+        "description": "Communication channels for escalation. Empty array if no escalation."
+      },
+      "urgency": {
+        "type": "string",
+        "enum": ["critical", "high", "medium", "low"],
+        "description": "Urgency level of the shipment"
+      },
+      "recommended_action": {
+        "type": "string",
+        "description": "Specific, actionable recommendation for the ops team"
+      },
+      "reason": {
+        "type": "string",
+        "description": "2-3 sentence explanation of the risk assessment reasoning"
+      }
+    }
+  },
+  "example_responses": {
+    "high_risk_degraded": {
+      "shipment_id": "SHP-2026-0441",
+      "risk_pct": 91,
+      "confidence": "degraded",
+      "confidence_note": "No scan data for 54 hours. Last known position Hyderabad — still 1400km from Delhi. Widening estimate by +18% due to data staleness.",
+      "escalate": true,
+      "escalate_to": ["account_manager", "carrier_relationship_lead"],
+      "channel": ["email", "teams", "manual_review"],
+      "urgency": "critical",
+      "recommended_action": "Immediately contact Delhivery operations desk for manual trace. Prepare client communication for PharmaCorp India. Initiate backup courier if no scan within 2 hours.",
+      "reason": "Gold-tier pharma shipment with only 8 hours to SLA deadline and no tracking update in 54 hours. Carrier Delhivery has 18% historical miss rate on South→North lane. Combination of scan staleness, distance remaining, and shipment criticality makes breach near-certain."
+    },
+    "low_risk_normal": {
+      "shipment_id": "SHP-2026-0443",
+      "risk_pct": 22,
+      "confidence": "normal",
+      "confidence_note": "",
+      "escalate": false,
+      "escalate_to": [],
+      "channel": [],
+      "urgency": "low",
+      "recommended_action": "No action required. Shipment tracking normally. Next scan expected within 6 hours at Bangalore sorting facility.",
+      "reason": "Standard shipment with BlueDart (8% miss rate) showing healthy scan cadence. Last scanned 5 hours ago at Pune Hub which is on the expected route. 14 hours of buffer remaining."
+    }
+  }
+}

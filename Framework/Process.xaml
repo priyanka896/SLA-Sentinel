@@ -1,0 +1,447 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Process" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_TransactionItem" Type="InArgument(ui:QueueItem)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="50">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Mail.Activities</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="50">
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Process" sap:VirtualizedContainerService.HintSize="555.2,8171.2" sap2010:WorkflowViewState.IdRef="Sequence_9">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="str_ShipmentID" />
+      <Variable x:TypeArguments="x:String" Name="str_ClientID" />
+      <Variable x:TypeArguments="x:String" Name="str_OriginCity" />
+      <Variable x:TypeArguments="x:String" Name="str_OriginRegion" />
+      <Variable x:TypeArguments="x:String" Name="str_DestCity" />
+      <Variable x:TypeArguments="x:String" Name="str_DestRegion" />
+      <Variable x:TypeArguments="x:String" Name="str_Carrier" />
+      <Variable x:TypeArguments="x:String" Name="str_Category" />
+      <Variable x:TypeArguments="x:String" Name="str_DispatchDT" />
+      <Variable x:TypeArguments="x:String" Name="str_ExpectedDT" />
+      <Variable x:TypeArguments="x:String" Name="str_LastScanDT" />
+      <Variable x:TypeArguments="x:String" Name="str_LastScanLocation" />
+      <Variable x:TypeArguments="x:Double" Name="dbl_HoursToSLA" />
+      <Variable x:TypeArguments="x:Double" Name="dbl_HoursSinceLastScan" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_SlaRules" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_ClientTiers" />
+      <Variable x:TypeArguments="x:String" Name="str_ClientName" />
+      <Variable x:TypeArguments="x:String" Name="str_ClientTier" />
+      <Variable x:TypeArguments="x:Int32" Name="int_MissRate" />
+      <Variable x:TypeArguments="x:Int32" Name="int_SlaHours" />
+      <Variable x:TypeArguments="x:String" Name="str_RequestBody" />
+      <Variable x:TypeArguments="x:String" Name="str_ResponseContent" />
+      <Variable x:TypeArguments="x:Int32" Name="int_Status" />
+      <Variable x:TypeArguments="njl:JObject" Name="json_Response" />
+      <Variable x:TypeArguments="njl:JObject" Name="json_Result" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_OutputTemp" />
+      <Variable x:TypeArguments="x:String" Name="str_APIKey" />
+      <Variable x:TypeArguments="x:String" Name="str_EmailFrom" />
+      <Variable x:TypeArguments="x:String" Name="str_EmailPassword" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Sequence DisplayName="1. Extraction" sap:VirtualizedContainerService.HintSize="555.2,2176" sap2010:WorkflowViewState.IdRef="Sequence_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[str_ShipmentID]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("ShipmentID").ToString]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_2">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[str_ClientID]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("Client_ID").ToString]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_3">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[str_OriginCity]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("Origin_City").ToString]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_4">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[str_OriginRegion]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("Origin_Region").ToString]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_5">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[str_DestCity]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("Destination_City").ToString]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_6">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[str_DestRegion]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("Destination_Region").ToString]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_7">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[str_Carrier]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("Carrier").ToString]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_8">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[str_Category]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("Category").ToString]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_9">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[str_DispatchDT]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("Dispatch_DateTime").ToString]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_10">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[str_ExpectedDT]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("Expected_Delivery_DateTime").ToString]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_11">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[str_LastScanDT]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("Last_Scan_DateTime").ToString]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="Assign_12">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[str_LastScanLocation]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("Last_Scan_Location").ToString]</InArgument>
+        </Assign.Value>
+      </Assign>
+    </Sequence>
+    <Sequence DisplayName="2. Calculations" sap:VirtualizedContainerService.HintSize="555.2,432" sap2010:WorkflowViewState.IdRef="Sequence_2">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_13">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Double">[dbl_HoursToSLA]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Double">[(DateTime.Parse(str_ExpectedDT) - DateTime.Now).TotalHours]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="Assign_14">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Double">[dbl_HoursSinceLastScan]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Double">[(DateTime.Now - DateTime.Parse(str_LastScanDT)).TotalHours]</InArgument>
+        </Assign.Value>
+      </Assign>
+    </Sequence>
+    <Sequence DisplayName="3 &amp; 4. Lookups" sap:VirtualizedContainerService.HintSize="555.2,1129.6" sap2010:WorkflowViewState.IdRef="Sequence_3">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_15">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataTable">[dt_SlaRules]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataTable">[DirectCast(in_Config("SLA_Rules"), DataTable)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_16">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataTable">[dt_ClientTiers]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataTable">[DirectCast(in_Config("Client_Tiers"), DataTable)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_17">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Int32">[int_MissRate]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Int32">[CInt(dt_SlaRules.AsEnumerable().First(Function(r) r("Carrier").ToString=str_Carrier And r("Origin_Region").ToString=str_OriginRegion And r("Destination_Region").ToString=str_DestRegion)("Historical_MissRate_Pct"))]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_18">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Int32">[int_SlaHours]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Int32">[CInt(dt_SlaRules.AsEnumerable().First(Function(r) r("Carrier").ToString=str_Carrier And r("Origin_Region").ToString=str_OriginRegion And r("Destination_Region").ToString=str_DestRegion)("SLA_Hours"))]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_19">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[str_ClientName]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[dt_ClientTiers.AsEnumerable().First(Function(r) r("Client_ID").ToString=str_ClientID)("Client_Name").ToString]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="Assign_20">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[str_ClientTier]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[dt_ClientTiers.AsEnumerable().First(Function(r) r("Client_ID").ToString=str_ClientID)("Tier").ToString]</InArgument>
+        </Assign.Value>
+      </Assign>
+    </Sequence>
+    <Sequence DisplayName="5, 6. API Call" sap:VirtualizedContainerService.HintSize="555.2,1532" sap2010:WorkflowViewState.IdRef="Sequence_4">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[in_Config(&quot;GeminiFlash_APIKey_AssetName&quot;).ToString]" CacheStrategy="None" DisplayName="Get API Key" FolderPath="Shared" sap:VirtualizedContainerService.HintSize="416,175.2" sap2010:WorkflowViewState.IdRef="GetRobotAsset_1">
+        <ui:GetRobotAsset.Value>
+          <OutArgument x:TypeArguments="x:String">[str_APIKey]</OutArgument>
+        </ui:GetRobotAsset.Value>
+      </ui:GetRobotAsset>
+      <Assign DisplayName="Build Body" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_21">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[str_RequestBody]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[String.Format("{{""system_instruction"":{{""parts"":[{{""text"":""You are an SLA breach risk analyst for a logistics operations team. You receive shipment context and return a structured risk assessment as JSON.\n\nRules:\n1. Return ONLY valid JSON matching the schema. No markdown, no explanation outside JSON.\n2. risk_pct is your estimated probability (0-100) that this shipment will breach its SLA.\n3. If hours_since_last_scan &gt; 24, set confidence to \""degraded\"", add +10-20% to base estimate, and explain in confidence_note why you widened the estimate.\n4. If carrier historical miss rate &gt; 20%, factor that into your base estimate.\n5. Category urgency: Pharma &gt; Perishable &gt; Electronics &gt; Standard.\n6. Client tier escalation: Gold = account_manager + carrier_relationship_lead. Silver = ops_coordinator + account_manager. Bronze = ops_coordinator only.\n7. If hours_to_sla &lt;= 0, the SLA is already breached - set risk_pct to 100.\n8. recommended_action must be specific and actionable.\n\nOutput JSON schema:\n{{\""shipment_id\"": \""string\"", \""risk_pct\"": number, \""confidence\"": \""normal|degraded\"", \""confidence_note\"": \""string\"", \""escalate\"": boolean, \""escalate_to\"": [\""ops_coordinator\"",\""account_manager\"",\""carrier_relationship_lead\""], \""channel\"": [\""email\"",\""teams\"",\""manual_review\""], \""urgency\"": \""critical|high|medium|low\"", \""recommended_action\"": \""string\"", \""reason\"": \""string (2-3 sentences)\""}}""}}]}},""contents"":[{{""parts"":[{{""text"":""Assess SLA breach risk:\n\nShipment ID: {0}\nClient: {1} (Tier: {2})\nRoute: {3} ({4}) to {5} ({6})\nCarrier: {7}\nCategory: {8}\nHours remaining to SLA: {9:F2}\nHours since last scan: {10:F2}\nLast scan location: {11}\nCarrier historical miss rate: {12}%\nSLA window: {13} hours""}}]}}],""generationConfig"":{{""temperature"":0.2,""topP"":0.8,""maxOutputTokens"":65536,""responseMimeType"":""application/json""}}}}", str_ShipmentID, str_ClientName, str_ClientTier, str_OriginCity, str_OriginRegion, str_DestCity, str_DestRegion, str_Carrier, str_Category, dbl_HoursToSLA, dbl_HoursSinceLastScan, str_LastScanLocation, int_MissRate, int_SlaHours)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:RetryScope DisplayName="Retry Scope" sap:VirtualizedContainerService.HintSize="416,279.2" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="5" RetryInterval="00:00:30">
+        <ui:RetryScope.ActivityBody>
+          <ActivityAction>
+            <Sequence DisplayName="API Call With Check">
+            <ui:HttpClient ClientCertificate="{x:Null}" ClientCertificatePassword="{x:Null}" ConsumerKey="{x:Null}" ConsumerSecret="{x:Null}" ContinueOnError="{x:Null}" FileAttachments="{x:Null}" OAuth1Token="{x:Null}" OAuth1TokenSecret="{x:Null}" OAuth2Token="{x:Null}" Password="{x:Null}" ResourcePath="{x:Null}" ResponseAttachment="{x:Null}" ResponseHeaders="{x:Null}" SecureClientCertificatePassword="{x:Null}" SecurePassword="{x:Null}" Username="{x:Null}" AcceptFormat="ANY" AuthenticationType="None" Body="[str_RequestBody]" BodyFormat="application/json" DisplayName="HTTP Request" EnableSSLVerification="True" EndPoint="[in_Config(&quot;GeminiFlash_Endpoint&quot;).ToString + &quot;?key=&quot; + str_APIKey]" sap:VirtualizedContainerService.HintSize="334.4,71.2" sap2010:WorkflowViewState.IdRef="HttpClient_1" Method="POST" Result="[str_ResponseContent]" StatusCode="[int_Status]" TimeoutMS="30000">
+              <ui:HttpClient.Attachments>
+                <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+              </ui:HttpClient.Attachments>
+              <ui:HttpClient.Cookies>
+                <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+              </ui:HttpClient.Cookies>
+              <ui:HttpClient.Headers>
+                <InArgument x:TypeArguments="x:String" x:Key="Content-Type">application/json</InArgument>
+              </ui:HttpClient.Headers>
+              <ui:HttpClient.Parameters>
+                <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+              </ui:HttpClient.Parameters>
+              <ui:HttpClient.UrlSegments>
+                <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+              </ui:HttpClient.UrlSegments>
+            </ui:HttpClient>
+            <If Condition="[int_Status &lt;&gt; 200]" DisplayName="Check Status">
+              <If.Then>
+                <Throw DisplayName="Throw on non-200" Exception="[New System.Exception(&quot;HTTP &quot; + int_Status.ToString + &quot;: &quot; + str_ResponseContent.Substring(0, Math.Min(200, str_ResponseContent.Length)))]" />
+              </If.Then>
+            </If>
+          </Sequence>
+          </ActivityAction>
+        </ui:RetryScope.ActivityBody>
+      </ui:RetryScope>
+      <ui:DeserializeJson x:TypeArguments="njl:JObject" JsonSample="{x:Null}" DisplayName="Parse Response" sap:VirtualizedContainerService.HintSize="416,122.4" sap2010:WorkflowViewState.IdRef="DeserializeJson`1_1" JsonObject="[json_Response]" JsonString="[str_ResponseContent]" />
+      <ui:LogMessage DisplayName="Log Raw Response" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_Raw" Level="Info" Message="[&quot;Raw response: &quot; + str_ResponseContent.Substring(0, Math.Min(500, str_ResponseContent.Length))]" />
+      <ui:LogMessage DisplayName="Log LLM Text" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_LLM" Level="Info" Message="[&quot;LLM output text: &quot; + json_Response(&quot;candidates&quot;)(0)(&quot;content&quot;)(&quot;parts&quot;)(0)(&quot;text&quot;).ToString.Substring(0, Math.Min(300, json_Response(&quot;candidates&quot;)(0)(&quot;content&quot;)(&quot;parts&quot;)(0)(&quot;text&quot;).ToString.Length))]" />
+      <Assign DisplayName="Extract Result" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_22">
+        <Assign.To>
+          <OutArgument x:TypeArguments="njl:JObject">[json_Result]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="njl:JObject">[JObject.Parse(json_Response("candidates")(0)("content")("parts")(0)("text").ToString)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:LogMessage DisplayName="Log Risk Result" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[String.Format(&quot;[{0}] Risk: {1}% | {2} | Confidence: {3} | Escalate: {4}&quot;, str_ShipmentID, json_Result(&quot;risk_pct&quot;).ToString, json_Result(&quot;urgency&quot;).ToString.ToUpper, json_Result(&quot;confidence&quot;).ToString.ToUpper, json_Result(&quot;escalate&quot;).ToString)]" />
+    </Sequence>
+    <Sequence DisplayName="7. Store Result" sap:VirtualizedContainerService.HintSize="555.2,477.6" sap2010:WorkflowViewState.IdRef="Sequence_5">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Assign DisplayName="Get Output DT" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_23">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataTable">[dt_OutputTemp]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataTable">[DirectCast(in_Config("dt_Output"), DataTable)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {str_ShipmentID, CDbl(json_Result(&quot;risk_pct&quot;)), json_Result(&quot;confidence&quot;).ToString, json_Result(&quot;confidence_note&quot;).ToString, json_Result(&quot;urgency&quot;).ToString, CBool(json_Result(&quot;escalate&quot;)), json_Result(&quot;escalate_to&quot;).ToString, json_Result(&quot;channel&quot;).ToString, json_Result(&quot;recommended_action&quot;).ToString, json_Result(&quot;reason&quot;).ToString}]" DataTable="[dt_OutputTemp]" DisplayName="Add Result Row" sap:VirtualizedContainerService.HintSize="416,211.2" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+    </Sequence>
+    <Sequence DisplayName="8. Escalation" sap:VirtualizedContainerService.HintSize="555.2,2061.6" sap2010:WorkflowViewState.IdRef="Sequence_8">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If Condition="[CBool(json_Result(&quot;escalate&quot;))]" DisplayName="If Escalate" sap:VirtualizedContainerService.HintSize="521.6,1969.6" sap2010:WorkflowViewState.IdRef="If_2">
+        <If.Then>
+          <Sequence DisplayName="Retrieving Credentials" sap:VirtualizedContainerService.HintSize="520,1820" sap2010:WorkflowViewState.IdRef="Sequence_7">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="EscalationEmail_From" CacheStrategy="None" DisplayName="Get Email From" FolderPath="Shared" sap:VirtualizedContainerService.HintSize="486.4,175.2" sap2010:WorkflowViewState.IdRef="GetRobotAsset_2">
+              <ui:GetRobotAsset.Value>
+                <OutArgument x:TypeArguments="x:String">[str_EmailFrom]</OutArgument>
+              </ui:GetRobotAsset.Value>
+            </ui:GetRobotAsset>
+            <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="EscalationEmail_Password" CacheStrategy="None" DisplayName="Get Email Password" FolderPath="Shared" sap:VirtualizedContainerService.HintSize="486.4,175.2" sap2010:WorkflowViewState.IdRef="GetRobotAsset_3">
+              <ui:GetRobotAsset.Value>
+                <OutArgument x:TypeArguments="x:String">[str_EmailPassword]</OutArgument>
+              </ui:GetRobotAsset.Value>
+            </ui:GetRobotAsset>
+            <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" DisplayName="For Each Role" sap:VirtualizedContainerService.HintSize="486.4,1409.6" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[DirectCast(json_Result(&quot;escalate_to&quot;), Newtonsoft.Json.Linq.JArray)]">
+              <ui:ForEach.Body>
+                <ActivityAction x:TypeArguments="njl:JToken">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="njl:JToken" Name="role" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Send Alert" sap:VirtualizedContainerService.HintSize="484.8,1288" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                    <Sequence.Variables>
+                      <Variable x:TypeArguments="x:String" Name="str_EmailTo" />
+                    </Sequence.Variables>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Switch x:TypeArguments="x:String" Expression="[role.ToString]" sap:VirtualizedContainerService.HintSize="451.2,909.6" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+                      <Switch.Default>
+                        <Assign sap:VirtualizedContainerService.HintSize="334.4,142.4" sap2010:WorkflowViewState.IdRef="Assign_27">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[str_EmailTo]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                      </Switch.Default>
+                      <Assign x:Key="ops_coordinator" sap:VirtualizedContainerService.HintSize="334.4,142.4" sap2010:WorkflowViewState.IdRef="Assign_24">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[str_EmailTo]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">[in_Config("EscalationEmail_Ops").ToString]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <Assign x:Key="account_manager" sap:VirtualizedContainerService.HintSize="334.4,142.4" sap2010:WorkflowViewState.IdRef="Assign_25">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[str_EmailTo]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">[in_Config("EscalationEmail_AccountMgr").ToString]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <Assign x:Key="carrier_relationship_lead" sap:VirtualizedContainerService.HintSize="334.4,142.4" sap2010:WorkflowViewState.IdRef="Assign_26">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[str_EmailTo]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">[in_Config("EscalationEmail_CarrierLead").ToString]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                    </Switch>
+                    <If Condition="[Not String.IsNullOrEmpty(str_EmailTo)]" DisplayName="If Email Not Empty" sap:VirtualizedContainerService.HintSize="451.2,318.4" sap2010:WorkflowViewState.IdRef="If_1">
+                      <If.Then>
+                        <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" ContinueOnError="{x:Null}" From="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" ReplyTo="{x:Null}" Result="{x:Null}" SecurePassword="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" Body="[String.Format(&quot;Risk: {0}%. Reason: {1}&quot;, json_Result(&quot;risk_pct&quot;).ToString, json_Result(&quot;reason&quot;).ToString)]" DisplayName="Email Alert" Email="[str_EmailFrom]" EnableSSL="True" sap:VirtualizedContainerService.HintSize="449.6,146.4" sap2010:WorkflowViewState.IdRef="SendMail_1" IgnoreCRL="False" IsBodyHtml="False" Password="[str_EmailPassword]" Port="587" SecureConnection="Auto" Server="smtp.gmail.com" Subject="[String.Format(&quot;[SLA SENTINEL] {0} - {1}&quot;, json_Result(&quot;urgency&quot;).ToString, str_ShipmentID)]" To="[str_EmailTo]">
+                          <ui:SendMail.Files>
+                            <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+                          </ui:SendMail.Files>
+                        </ui:SendMail>
+                      </If.Then>
+                    </If>
+                  </Sequence>
+                </ActivityAction>
+              </ui:ForEach.Body>
+            </ui:ForEach>
+          </Sequence>
+        </If.Then>
+      </If>
+    </Sequence>
+    <Delay DisplayName="9. Rate Limit Delay" Duration="00:00:08" sap:VirtualizedContainerService.HintSize="555.2,122.4" sap2010:WorkflowViewState.IdRef="Delay_1" />
+    <ui:SetTransactionStatus ContinueOnError="{x:Null}" Reason="{x:Null}" ServiceBaseAddress="{x:Null}" TimeoutMS="{x:Null}" DisplayName="10. Success" ErrorType="Application" FolderPath="Shared" sap:VirtualizedContainerService.HintSize="555.2,216.8" sap2010:WorkflowViewState.IdRef="SetTransactionStatus_1" Status="Successful" TransactionItem="[in_TransactionItem]">
+      <ui:SetTransactionStatus.Analytics>
+        <scg:Dictionary x:TypeArguments="x:String, InArgument" />
+      </ui:SetTransactionStatus.Analytics>
+      <ui:SetTransactionStatus.Output>
+        <scg:Dictionary x:TypeArguments="x:String, InArgument" />
+      </ui:SetTransactionStatus.Output>
+    </ui:SetTransactionStatus>
+  </Sequence>
+</Activity>

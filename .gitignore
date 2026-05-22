@@ -1,0 +1,11 @@
+# UiPath local/build files
+.local/
+.settings/
+.templates/
+.tmh/
+.objects/
+.entities/
+.project/
+
+# Sensitive
+*.nupkg

@@ -1,0 +1,6 @@
+{
+  "Name": "SLA-Sentinel",
+  "ProjectType": "Process",
+  "Description": "Proactive SLA breach prediction and escalation agent with runtime LLM reasoning",
+  "MainFile": "Main.xaml"
+}
